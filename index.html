@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Browser Fingerprint Collector</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">BF</div>
+      <div>
+        <h1>Browser Fingerprint Collector</h1>
+        <p class="subtitle">Thu thập toàn bộ thông tin trình duyệt có thể đọc được bằng JavaScript</p>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="btn-refresh" class="btn">Làm mới</button>
+      <button id="btn-copy" class="btn">Copy JSON</button>
+      <button id="btn-download" class="btn primary">Tải JSON</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card status-card">
+      <div class="status">
+        <span class="dot" id="status-dot"></span>
+        <span id="status-text">Đang thu thập dữ liệu…</span>
+      </div>
+      <div class="meta" id="meta-info"></div>
+    </section>
+
+    <div class="grid" id="result-grid"></div>
+
+    <section class="card">
+      <h2>Raw JSON</h2>
+      <pre id="raw-json" class="json"></pre>
+    </section>
+
+    <footer class="foot">
+      <p>
+        Một số trường (MAC address, computer name, serial number, registry, JA4 SSL, port nội bộ…) <b>không thể</b>
+        truy cập từ JavaScript trong trình duyệt – chỉ có thể đọc bằng native app / extension có quyền hệ thống
+        (như cách các anti-detect browser Hidemium, AdsPower… làm).
+      </p>
+    </footer>
+  </main>
+
+  <script src="src/collector.js"></script>
+  <script src="src/ui.js"></script>
+  <script src="src/main.js"></script>
+</body>
+</html>
